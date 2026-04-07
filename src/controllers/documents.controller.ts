@@ -80,6 +80,16 @@ export async function createDocuments(
       );
     }
 
+    // Validate tax IDs BEFORE any database writes to prevent orphaned records
+    for (const item of payload.data) {
+      if (item.invoice.seller.identifier !== req.context.customer.tax_id) {
+        return res.status(403).json({
+          error: "TAX_ID_MISMATCH",
+          message: `Invoice issuer tax ID ${item.invoice.seller.identifier} does not match authenticated customer ${req.context.customer.tax_id}`,
+        });
+      }
+    }
+
     // Create a transaction
     opId = await createIncomingDocumentsTransaction(
       db,
