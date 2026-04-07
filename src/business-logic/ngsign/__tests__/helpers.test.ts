@@ -5,7 +5,7 @@ import { ngSignBase, ngSignUrls, toBase64 } from "../helpers";
 describe("ngsign helpers", () => {
   describe("ngSignUrls", () => {
     it("should have sandbox and production URLs", () => {
-      assert.strictEqual(ngSignUrls.sandbox, "https://sandbox.ngsign.com");
+      assert.strictEqual(ngSignUrls.sandbox, "https://sandbox.ng-sign.com");
       assert.strictEqual(ngSignUrls.production, "https://api.ngsign.com");
     });
   });
@@ -14,7 +14,7 @@ describe("ngsign helpers", () => {
     it("should return sandbox URL when MODE is TEST", () => {
       assert.strictEqual(
         ngSignBase("/auth"),
-        "https://sandbox.ngsign.com/auth"
+        "https://sandbox.ng-sign.com/auth"
       );
     });
 
@@ -28,7 +28,7 @@ describe("ngsign helpers", () => {
     it("should default to sandbox when MODE is not set", () => {
       assert.strictEqual(
         ngSignBase("/test"),
-        "https://sandbox.ngsign.com/test"
+        "https://sandbox.ng-sign.com/test"
       );
     });
   });
