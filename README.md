@@ -83,6 +83,9 @@ NODE_ENV=development
 # Database
 DATABASE_URL=postgresql://postgres:postgres@localhost:5432/e_fatoura
 
+# TTN Handling mode (can be WS or SFTP)
+TTN_HANDLING_MODE=ws
+
 # Public URLs
 PUBLIC_BASE_URL=http://localhost:3000
 
